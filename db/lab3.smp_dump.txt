@@ -1,0 +1,23 @@
+
+State Machine - |lab3|load_ctrl:ctrl|state
+Name state.DUMP_WAIT state.DUMP_ARMED state.DUMP_SEND state.WAIT_DUMP state.LOAD state.IDLE 
+state.IDLE 0 0 0 0 0 0 
+state.LOAD 0 0 0 0 1 1 
+state.WAIT_DUMP 0 0 0 1 0 1 
+state.DUMP_SEND 0 0 1 0 0 1 
+state.DUMP_ARMED 0 1 0 0 0 1 
+state.DUMP_WAIT 1 0 0 0 0 1 
+
+State Machine - |lab3|uart_tx:tx|state
+Name state.STOP state.DATA state.START state.IDLE 
+state.IDLE 0 0 0 0 
+state.START 0 0 1 1 
+state.DATA 0 1 0 1 
+state.STOP 1 0 0 1 
+
+State Machine - |lab3|uart_rx:rx|state
+Name state.STOP state.DATA state.START state.IDLE 
+state.IDLE 0 0 0 0 
+state.START 0 0 1 1 
+state.DATA 0 1 0 1 
+state.STOP 1 0 0 1 

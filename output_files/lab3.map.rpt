@@ -1,0 +1,479 @@
+Analysis & Synthesis report for lab3
+Sun May 10 20:47:32 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |lab3|load_ctrl:ctrl|state
+  9. State Machine - |lab3|uart_tx:tx|state
+ 10. State Machine - |lab3|uart_rx:rx|state
+ 11. Registers Removed During Synthesis
+ 12. General Register Statistics
+ 13. Inverted Register Statistics
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Parameter Settings for User Entity Instance: baud_gen:bg
+ 16. Parameter Settings for User Entity Instance: uart_tx:tx
+ 17. Post-Synthesis Netlist Statistics for Top Partition
+ 18. Elapsed Time Per Partition
+ 19. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Sun May 10 20:47:32 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; lab3                                            ;
+; Top-level Entity Name           ; lab3                                            ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 267                                             ;
+; Total pins                      ; 13                                              ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 0                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA4U23C6       ;                    ;
+; Top-level entity name                                                           ; lab3               ; lab3               ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                        ;
++----------------------------------+-----------------+-----------------+------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path ; Library ;
++----------------------------------+-----------------+-----------------+------------------------------+---------+
+; baud_gen.vhd                     ; yes             ; User VHDL File  ; C:/source/lab3/baud_gen.vhd  ;         ;
+; uart_rx.vhd                      ; yes             ; User VHDL File  ; C:/source/lab3/uart_rx.vhd   ;         ;
+; uart_tx.vhd                      ; yes             ; User VHDL File  ; C:/source/lab3/uart_tx.vhd   ;         ;
+; memory.vhd                       ; yes             ; User VHDL File  ; C:/source/lab3/memory.vhd    ;         ;
+; alu.vhd                          ; yes             ; User VHDL File  ; C:/source/lab3/alu.vhd       ;         ;
+; cpu.vhd                          ; yes             ; User VHDL File  ; C:/source/lab3/cpu.vhd       ;         ;
+; load_ctrl.vhd                    ; yes             ; User VHDL File  ; C:/source/lab3/load_ctrl.vhd ;         ;
+; lab3.vhd                         ; yes             ; User VHDL File  ; C:/source/lab3/lab3.vhd      ;         ;
++----------------------------------+-----------------+-----------------+------------------------------+---------+
+
+
++------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                      ;
++---------------------------------------------+--------------------+
+; Resource                                    ; Usage              ;
++---------------------------------------------+--------------------+
+; Estimate of Logic utilization (ALMs needed) ; 240                ;
+;                                             ;                    ;
+; Combinational ALUT usage for logic          ; 325                ;
+;     -- 7 input functions                    ; 3                  ;
+;     -- 6 input functions                    ; 127                ;
+;     -- 5 input functions                    ; 65                 ;
+;     -- 4 input functions                    ; 43                 ;
+;     -- <=3 input functions                  ; 87                 ;
+;                                             ;                    ;
+; Dedicated logic registers                   ; 267                ;
+;                                             ;                    ;
+; I/O pins                                    ; 13                 ;
+;                                             ;                    ;
+; Total DSP Blocks                            ; 0                  ;
+;                                             ;                    ;
+; Maximum fan-out node                        ; FPGA_CLK1_50~input ;
+; Maximum fan-out                             ; 267                ;
+; Total fan-out                               ; 2346               ;
+; Average fan-out                             ; 3.80               ;
++---------------------------------------------+--------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------+-------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name             ; Entity Name ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------+-------------+--------------+
+; |lab3                      ; 325 (23)            ; 267 (6)                   ; 0                 ; 0          ; 13   ; 0            ; |lab3                           ; lab3        ; work         ;
+;    |baud_gen:bg|           ; 6 (6)               ; 6 (6)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3|baud_gen:bg               ; baud_gen    ; work         ;
+;    |cpu:cpu_inst|          ; 129 (120)           ; 54 (54)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3|cpu:cpu_inst              ; cpu         ; work         ;
+;       |alu:alu_inst|       ; 9 (9)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3|cpu:cpu_inst|alu:alu_inst ; alu         ; work         ;
+;    |load_ctrl:ctrl|        ; 39 (39)             ; 17 (17)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3|load_ctrl:ctrl            ; load_ctrl   ; work         ;
+;    |memory:mem|            ; 56 (56)             ; 128 (128)                 ; 0                 ; 0          ; 0    ; 0            ; |lab3|memory:mem                ; memory      ; work         ;
+;    |uart_rx:rx|            ; 29 (29)             ; 30 (30)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3|uart_rx:rx                ; uart_rx     ; work         ;
+;    |uart_tx:tx|            ; 43 (43)             ; 26 (26)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3|uart_tx:tx                ; uart_tx     ; work         ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------+-------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------+
+; State Machine - |lab3|load_ctrl:ctrl|state                                                                          ;
++------------------+-----------------+------------------+-----------------+-----------------+------------+------------+
+; Name             ; state.DUMP_WAIT ; state.DUMP_ARMED ; state.DUMP_SEND ; state.WAIT_DUMP ; state.LOAD ; state.IDLE ;
++------------------+-----------------+------------------+-----------------+-----------------+------------+------------+
+; state.IDLE       ; 0               ; 0                ; 0               ; 0               ; 0          ; 0          ;
+; state.LOAD       ; 0               ; 0                ; 0               ; 0               ; 1          ; 1          ;
+; state.WAIT_DUMP  ; 0               ; 0                ; 0               ; 1               ; 0          ; 1          ;
+; state.DUMP_SEND  ; 0               ; 0                ; 1               ; 0               ; 0          ; 1          ;
+; state.DUMP_ARMED ; 0               ; 1                ; 0               ; 0               ; 0          ; 1          ;
+; state.DUMP_WAIT  ; 1               ; 0                ; 0               ; 0               ; 0          ; 1          ;
++------------------+-----------------+------------------+-----------------+-----------------+------------+------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------+
+; State Machine - |lab3|uart_tx:tx|state                           ;
++-------------+------------+------------+-------------+------------+
+; Name        ; state.STOP ; state.DATA ; state.START ; state.IDLE ;
++-------------+------------+------------+-------------+------------+
+; state.IDLE  ; 0          ; 0          ; 0           ; 0          ;
+; state.START ; 0          ; 0          ; 1           ; 1          ;
+; state.DATA  ; 0          ; 1          ; 0           ; 1          ;
+; state.STOP  ; 1          ; 0          ; 0           ; 1          ;
++-------------+------------+------------+-------------+------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------+
+; State Machine - |lab3|uart_rx:rx|state                           ;
++-------------+------------+------------+-------------+------------+
+; Name        ; state.STOP ; state.DATA ; state.START ; state.IDLE ;
++-------------+------------+------------+-------------+------------+
+; state.IDLE  ; 0          ; 0          ; 0           ; 0          ;
+; state.START ; 0          ; 0          ; 1           ; 1          ;
+; state.DATA  ; 0          ; 1          ; 0           ; 1          ;
+; state.STOP  ; 1          ; 0          ; 0           ; 1          ;
++-------------+------------+------------+-------------+------------+
+
+
++--------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                             ;
++---------------------------------------+----------------------------------------+
+; Register name                         ; Reason for Removal                     ;
++---------------------------------------+----------------------------------------+
+; led_car[7]                            ; Merged with led_car[6]                 ;
+; led_car[6]                            ; Stuck at GND due to stuck port data_in ;
+; Total Number of Removed Registers = 2 ;                                        ;
++---------------------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 267   ;
+; Number of registers using Synchronous Clear  ; 66    ;
+; Number of registers using Synchronous Load   ; 9     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 217   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; uart_rx:rx|rx_sync_1                   ; 7       ;
+; uart_rx:rx|rx_sync_0                   ; 1       ;
+; Total number of inverted registers = 2 ;         ;
++----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------+
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |lab3|led_car[4]                 ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |lab3|uart_rx:rx|bit_idx[0]      ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |lab3|uart_rx:rx|rx_data[2]      ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |lab3|load_ctrl:ctrl|n_reg[3]    ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |lab3|baud_gen:bg|counter[1]     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |lab3|uart_rx:rx|shift_reg[6]    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |lab3|cpu:cpu_inst|IR[0]         ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |lab3|cpu:cpu_inst|MBR[2]        ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|MAR[1]        ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|PC[0]         ;
+; 6:1                ; 6 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|CAR[2]        ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|D1[7]         ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|D1[3]         ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|D0[6]         ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|D0[2]         ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|AOR[4]        ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |lab3|cpu:cpu_inst|AOR[0]        ;
+; 6:1                ; 7 bits    ; 28 LEs        ; 14 LEs               ; 14 LEs                 ; Yes        ; |lab3|uart_tx:tx|shift_reg[3]    ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |lab3|uart_rx:rx|os_count[2]     ;
+; 8:1                ; 3 bits    ; 15 LEs        ; 6 LEs                ; 9 LEs                  ; Yes        ; |lab3|load_ctrl:ctrl|dump_ptr[2] ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |lab3|mem_addr[1]                ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |lab3|uart_tx:tx|bit_idx         ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |lab3|uart_rx:rx|bit_idx         ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; No         ; |lab3|uart_tx:tx|state           ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |lab3|uart_tx:tx|state           ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |lab3|uart_rx:rx|state           ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |lab3|uart_rx:rx|state           ;
+; 12:1               ; 3 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; No         ; |lab3|load_ctrl:ctrl|state       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------+
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: baud_gen:bg ;
++----------------+----------+------------------------------+
+; Parameter Name ; Value    ; Type                         ;
++----------------+----------+------------------------------+
+; clk_freq       ; 50000000 ; Signed Integer               ;
+; baud_rate      ; 1843200  ; Signed Integer               ;
++----------------+----------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_tx:tx ;
++----------------+----------+-----------------------------+
+; Parameter Name ; Value    ; Type                        ;
++----------------+----------+-----------------------------+
+; clk_freq       ; 50000000 ; Signed Integer              ;
+; baud_rate      ; 115200   ; Signed Integer              ;
++----------------+----------+-----------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 267                         ;
+;     ENA               ; 175                         ;
+;     ENA SCLR          ; 34                          ;
+;     ENA SCLR SLD      ; 8                           ;
+;     SCLR              ; 24                          ;
+;     SLD               ; 1                           ;
+;     plain             ; 25                          ;
+; arriav_lcell_comb     ; 326                         ;
+;     arith             ; 26                          ;
+;         1 data inputs ; 17                          ;
+;         4 data inputs ; 1                           ;
+;         5 data inputs ; 8                           ;
+;     extend            ; 3                           ;
+;         7 data inputs ; 3                           ;
+;     normal            ; 297                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 2                           ;
+;         2 data inputs ; 34                          ;
+;         3 data inputs ; 34                          ;
+;         4 data inputs ; 42                          ;
+;         5 data inputs ; 57                          ;
+;         6 data inputs ; 127                         ;
+; boundary_port         ; 13                          ;
+;                       ;                             ;
+; Max LUT depth         ; 4.00                        ;
+; Average LUT depth     ; 2.69                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Sun May 10 20:47:24 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off lab3 -c lab3
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (12021): Found 2 design units, including 1 entities, in source file baud_gen.vhd
+    Info (12022): Found design unit 1: baud_gen-rtl File: C:/source/lab3/baud_gen.vhd Line: 24
+    Info (12023): Found entity 1: baud_gen File: C:/source/lab3/baud_gen.vhd Line: 12
+Info (12021): Found 2 design units, including 1 entities, in source file uart_rx.vhd
+    Info (12022): Found design unit 1: uart_rx-rtl File: C:/source/lab3/uart_rx.vhd Line: 22
+    Info (12023): Found entity 1: uart_rx File: C:/source/lab3/uart_rx.vhd Line: 11
+Info (12021): Found 2 design units, including 1 entities, in source file uart_tx.vhd
+    Info (12022): Found design unit 1: uart_tx-rtl File: C:/source/lab3/uart_tx.vhd Line: 28
+    Info (12023): Found entity 1: uart_tx File: C:/source/lab3/uart_tx.vhd Line: 13
+Info (12021): Found 2 design units, including 1 entities, in source file memory.vhd
+    Info (12022): Found design unit 1: memory-rtl File: C:/source/lab3/memory.vhd Line: 22
+    Info (12023): Found entity 1: memory File: C:/source/lab3/memory.vhd Line: 12
+Info (12021): Found 2 design units, including 1 entities, in source file alu.vhd
+    Info (12022): Found design unit 1: alu-rtl File: C:/source/lab3/alu.vhd Line: 19
+    Info (12023): Found entity 1: alu File: C:/source/lab3/alu.vhd Line: 10
+Info (12021): Found 2 design units, including 1 entities, in source file cpu.vhd
+    Info (12022): Found design unit 1: cpu-rtl File: C:/source/lab3/cpu.vhd Line: 66
+    Info (12023): Found entity 1: cpu File: C:/source/lab3/cpu.vhd Line: 50
+Info (12021): Found 2 design units, including 1 entities, in source file load_ctrl.vhd
+    Info (12022): Found design unit 1: load_ctrl-rtl File: C:/source/lab3/load_ctrl.vhd Line: 43
+    Info (12023): Found entity 1: load_ctrl File: C:/source/lab3/load_ctrl.vhd Line: 24
+Info (12021): Found 2 design units, including 1 entities, in source file lab3.vhd
+    Info (12022): Found design unit 1: lab3-structural File: C:/source/lab3/lab3.vhd Line: 24
+    Info (12023): Found entity 1: lab3 File: C:/source/lab3/lab3.vhd Line: 14
+Info (12127): Elaborating entity "lab3" for the top level hierarchy
+Info (12128): Elaborating entity "baud_gen" for hierarchy "baud_gen:bg" File: C:/source/lab3/lab3.vhd Line: 79
+Info (12128): Elaborating entity "uart_rx" for hierarchy "uart_rx:rx" File: C:/source/lab3/lab3.vhd Line: 83
+Info (12128): Elaborating entity "uart_tx" for hierarchy "uart_tx:tx" File: C:/source/lab3/lab3.vhd Line: 88
+Info (12128): Elaborating entity "memory" for hierarchy "memory:mem" File: C:/source/lab3/lab3.vhd Line: 94
+Info (12128): Elaborating entity "load_ctrl" for hierarchy "load_ctrl:ctrl" File: C:/source/lab3/lab3.vhd Line: 100
+Info (12128): Elaborating entity "cpu" for hierarchy "cpu:cpu_inst" File: C:/source/lab3/lab3.vhd Line: 113
+Info (12128): Elaborating entity "alu" for hierarchy "cpu:cpu_inst|alu:alu_inst" File: C:/source/lab3/cpu.vhd Line: 218
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "memory:mem|mem" is uninferred due to asynchronous read logic File: C:/source/lab3/memory.vhd Line: 24
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LED[6]" is stuck at GND File: C:/source/lab3/lab3.vhd Line: 18
+    Warning (13410): Pin "LED[7]" is stuck at GND File: C:/source/lab3/lab3.vhd Line: 18
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 1 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/source/lab3/lab3.vhd Line: 17
+Info (21057): Implemented 497 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 4 input pins
+    Info (21059): Implemented 9 output pins
+    Info (21061): Implemented 484 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 4976 megabytes
+    Info: Processing ended: Sun May 10 20:47:32 2026
+    Info: Elapsed time: 00:00:08
+    Info: Total CPU time (on all processors): 00:00:15
+
+
